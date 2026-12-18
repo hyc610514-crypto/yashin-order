@@ -255,9 +255,9 @@
     // =========================================================================
     // ★ 部署設定：請將您部署 Google Apps Script 後取得的 Web App 網址貼在下方
     // =========================================================================
-    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxozqpukCK0LDYN5Gfonp9JctFsDeAmiFy2Tw9l9Vhd5YkmfqHH0akwR2gB-9A-uf2H/exec";
+    const GAS_WEB_APP_URL = "YOUR_GAS_WEB_APP_URL_HERE";
 
-    // Google Drive 產品照片對應（已直接連結至您雲端資料夾中的實際照片）
+    // Google Drive 產品照片對應
     function driveImgUrl(fileId) {
       return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
     }
@@ -266,8 +266,8 @@
       {
         id: "P1",
         badge: "限時優惠・超值雙組",
-        name: "[限時優惠] 雅芯茶樹植萃保養組 , 保養三部曲｜加贈大純露 250ml X 1",
-        desc: "內含：(澳洲茶樹大純露250ml + 鎖水精華液50g + 茶樹精油乳液250ml) X 2 + 加贈大純露 250ml X 1",
+        name: "[限時優惠] 雅芯茶樹植萃保養組 , 保養三部曲【超值雙組】",
+        desc: `內含：(澳洲茶樹大純露250ml + 鎖水精華液50g + 茶樹精油乳液250ml) X 2 <span class="text-blue-700 font-bold">+ 加贈大純露 250ml X 1</span>`,
         originalPrice: 5000,
         price: 4500, // 原價 9 折
         photos: [
@@ -279,8 +279,8 @@
       {
         id: "P2",
         badge: "限時優惠・人氣單組",
-        name: "[限時優惠] 雅芯茶樹植萃保養組 , 保養三部曲｜加贈大純露 250ml X 1",
-        desc: "內含：澳洲茶樹大純露250ml + 鎖水精華液50g + 茶樹精油乳液250ml + 加贈大純露 250ml X 1",
+        name: "[限時優惠] 雅芯茶樹植萃保養組 , 保養三部曲【單組體驗】",
+        desc: `內含：澳洲茶樹大純露250ml + 鎖水精華液50g + 茶樹精油乳液250ml <span class="text-blue-700 font-bold">+ 加贈大純露 250ml X 1</span>`,
         originalPrice: 3000,
         price: 2700, // 原價 9 折
         photos: [
@@ -292,13 +292,12 @@
       {
         id: "P3",
         badge: "限時優惠・囤貨首選",
-        name: "[限時優惠] 澳洲茶樹大純露 250ml X 5｜加贈大純露 250ml X 1",
-        desc: "內含：澳洲茶樹大純露 250ml 共 6 瓶（買 5 贈 1）",
+        name: "[限時優惠] 澳洲茶樹大純露 250ml 買5贈1",
+        desc: `內含：澳洲茶樹大純露 250ml 5 瓶 <span class="text-blue-700 font-bold">+ 加贈 1 瓶（共6瓶）</span>`,
         originalPrice: 3500,
         price: 3150, // 原價 9 折
         photos: [
-          { label: "澳洲茶樹大純露 250ml", id: "19Tq0lm0Qf9fb2iV9GUcIvj7BhRjGHwpI" },
-          { label: "澳洲茶樹純露（大純露+小純露）", id: "1PbC9tf9BiVPsLw52M2HHqB45MMWXDOoP" }
+          { label: "澳洲茶樹大純露 250ml", id: "19Tq0lm0Qf9fb2iV9GUcIvj7BhRjGHwpI" }
         ]
       }
     ];
