@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雅芯香草園｜茶樹植萃保養 群友限時團購單</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Google Fonts Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            herbBg: '#F4F8F4',
+            herbPrimary: '#2D6A4F',
+            herbDark: '#1B4332',
+            herbLight: '#E8F5EE',
+            herbAccent: '#D97706',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F4F8F4;
+      color: #1F2937;
+      -webkit-tap-highlight-color: transparent;
+    }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(27, 67, 50, 0.08), 0 2px 8px -2px rgba(0, 0, 0, 0.04);
+    }
+    .btn-qty { transition: all 0.15s ease; }
+    .btn-qty:active:not(:disabled) { transform: scale(0.92); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-anim { animation: fadeIn 0.2s ease-out; }
+  </style>
+</head>
+<body class="pb-32 md:pb-16 antialiased">
+
+  <!-- 頂部視覺橫幅 -->
+  <header class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-7 sm:py-9 text-center">
+      <div class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs sm:text-sm font-medium mb-2 tracking-wider">
+        <span>🌿 天然植萃</span>
+        <span>•</span>
+        <span>友善耕作・純露保養 🌿</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-black tracking-tight drop-shadow-sm">
+        雅芯香草園
+      </h1>
+      <p class="mt-1 text-lg sm:text-xl font-bold text-amber-200 tracking-wide">
+        茶樹植萃保養・群友限時團購單
+      </p>
+      <p class="mt-2 text-emerald-100 text-xs sm:text-sm font-medium">
+        輕鬆選擇品項與數量，系統自動計算「原價 9 折」群友優惠與免運金額！
+      </p>
+      <div class="mt-4">
+        <a href="brand-story.html" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/60 text-white font-bold px-5 py-2 rounded-full text-sm transition shadow-sm">
+          <span>📖</span> 閱讀品牌故事
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 sm:px-6 pt-5 space-y-6">
+
+    <!-- 群友專屬優惠醒目橫幅 -->
+    <section class="bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 card-shadow text-center">
+      <div class="inline-flex items-center gap-1.5 bg-red-600 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-full mb-2">
+        🎉 群組群友專屬優惠
+      </div>
+      <h2 class="text-lg sm:text-2xl font-black text-amber-900">
+        所有品項「原價打九折」＋ <span class="text-red-600 underline decoration-2 underline-offset-4">全部免運費</span>！
+      </h2>
+      <p class="mt-1 text-xs sm:text-sm font-semibold text-amber-800">
+        系統已自動帶入 9 折優惠價，無需輸入折扣碼，下單立即現省 10%
+      </p>
+    </section>
+
+    <!-- 一、選擇訂購商品 -->
+    <section class="bg-white border border-emerald-100 rounded-3xl p-5 sm:p-7 card-shadow">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-1.5 h-6 bg-emerald-700 rounded-full"></span>
+        <h2 class="text-lg sm:text-xl font-black text-emerald-900">一、選擇訂購商品</h2>
+      </div>
+      <div id="productList" class="space-y-4"></div>
+    </section>
+
+    <!-- 二、收件與聯絡資料 -->
+    <section class="bg-white border border-emerald-100 rounded-3xl p-5 sm:p-7 card-shadow">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-1.5 h-6 bg-emerald-700 rounded-full"></span>
+        <h2 class="text-lg sm:text-xl font-black text-emerald-900">二、收件與聯絡資料</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="customerName" class="block text-sm font-bold text-gray-800 mb-1">
+            訂購人姓名 <span class="text-red-600">*</span>
+          </label>
+          <input id="customerName" type="text" required placeholder="請輸入真實姓名"
+                 class="w-full px-3.5 py-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label for="customerPhone" class="block text-sm font-bold text-gray-800 mb-1">
+            聯絡電話 <span class="text-red-600">*</span>
+          </label>
+          <input id="customerPhone" type="tel" required placeholder="例如：0912-345-678"
+                 class="w-full px-3.5 py-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+      </div>
+      <div class="mt-4 space-y-4">
+        <div>
+          <label for="customerAddress" class="block text-sm font-bold text-gray-800 mb-1">
+            收件地址（免運費宅配）<span class="text-red-600">*</span>
+          </label>
+          <input id="customerAddress" type="text" required placeholder="請輸入完整縣市、鄉鎮市區與收件地址"
+                 class="w-full px-3.5 py-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label for="lineName" class="block text-sm font-bold text-gray-800 mb-1">
+            LINE 顯示名稱（選填，方便群組核對）
+          </label>
+          <input id="lineName" type="text" placeholder="請輸入您在群組中的 LINE 暱稱"
+                 class="w-full px-3.5 py-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+      </div>
+    </section>
+
+    <!-- 三、匯款資訊 -->
+    <section class="bg-white border border-emerald-100 rounded-3xl p-5 sm:p-7 card-shadow">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-1.5 h-6 bg-emerald-700 rounded-full"></span>
+        <h2 class="text-lg sm:text-xl font-black text-emerald-900">三、匯款帳號與備註</h2>
+      </div>
+      <div class="bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-xs sm:text-sm font-semibold text-emerald-800">銀行代碼與匯款帳號</p>
+            <p id="bankAccountText" class="text-xl sm:text-2xl font-black text-emerald-950 tracking-wider mt-0.5">
+              011-45203000223334
+            </p>
+            <p class="text-sm font-bold text-emerald-900 mt-1">戶名：鄒易芯</p>
+          </div>
+          <button type="button" id="copyBankBtn"
+                  class="self-start sm:self-center bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold px-4 py-2 rounded-xl shadow-sm transition">
+            📋 複製帳號
+          </button>
+        </div>
+        <p class="text-xs text-emerald-800 mt-3 pt-2 border-t border-emerald-200">
+          ※ 完成匯款後，可於下方填寫「帳號後五碼」以利賣家快速核對出貨。
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+        <div>
+          <label for="bankLast5" class="block text-sm font-bold text-gray-800 mb-1">匯款帳號後五碼（選填）</label>
+          <input id="bankLast5" type="text" maxlength="5" inputmode="numeric" placeholder="例如：12345"
+                 class="w-full px-3.5 py-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label for="orderNote" class="block text-sm font-bold text-gray-800 mb-1">訂單備註（選填）</label>
+          <input id="orderNote" type="text" placeholder="例如：希望到貨時段"
+                 class="w-full px-3.5 py-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部固定結帳列 -->
+  <div class="fixed bottom-0 inset-x-0 bg-white border-t-2 border-emerald-700 shadow-2xl z-40">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div>
+        <div class="text-xs sm:text-sm font-bold text-gray-700">
+          應付總金額（免運）：
+          <span id="totalAmount" class="text-xl sm:text-2xl font-black text-red-600">$0</span>
+        </div>
+        <div id="saveNote" class="text-xs font-bold text-emerald-700">
+          尚未選購商品（群友價享原價 9 折）
+        </div>
+      </div>
+      <button type="button" id="submitBtn"
+              class="bg-emerald-700 hover:bg-emerald-800 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-black px-6 py-3 rounded-xl text-sm sm:text-base shadow-md transition shrink-0">
+        確認送出訂單
+      </button>
+    </div>
+  </div>
+
+  <!-- 產品照片燈箱 Modal -->
+  <div id="photoModal" class="hidden fixed inset-0 bg-black/60 z-50 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl modal-anim">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <h3 id="photoModalTitle" class="text-base sm:text-lg font-black text-emerald-900">產品照片</h3>
+        <button type="button" data-close="photoModal" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+      </div>
+      <div id="photoGallery" class="space-y-4"></div>
+      <div class="mt-4 flex justify-end gap-2">
+        <a href="https://drive.google.com/drive/folders/1nP8KkbVjfSJKAD17MEGGGlH13EUJTMWi" target="_blank" rel="noopener"
+           class="bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold px-4 py-2 rounded-xl text-sm">
+          開啟雲端照片資料夾
+        </a>
+        <button type="button" data-close="photoModal"
+                class="bg-emerald-700 text-white font-bold px-5 py-2 rounded-xl text-sm">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 訂單完成複製 Modal -->
+  <div id="successModal" class="hidden fixed inset-0 bg-black/60 z-50 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl modal-anim">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-black text-emerald-900">✅ 訂單已送出！請複製轉貼</h3>
+        <button type="button" data-close="successModal" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+      </div>
+      <p class="text-sm text-gray-600 mb-3">
+        感謝您的訂購！請點選下方「複製訂單內容」，轉貼至 LINE 群組或私訊賣家以便核對出貨：
+      </p>
+      <textarea id="orderSummaryText" readonly rows="12"
+                class="w-full p-3 border border-emerald-200 rounded-xl bg-gray-50 font-mono text-xs sm:text-sm leading-relaxed"></textarea>
+      <div class="mt-4 flex justify-end gap-2 flex-wrap">
+        <button type="button" data-close="successModal"
+                class="bg-gray-200 text-gray-800 font-bold px-4 py-2.5 rounded-xl text-sm">
+          關閉
+        </button>
+        <button type="button" id="copyOrderBtn"
+                class="bg-emerald-700 hover:bg-emerald-800 text-white font-black px-5 py-2.5 rounded-xl text-sm">
+          📋 複製訂單內容
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg z-[60]"></div>
+
+  <script>
+    // =========================================================================
+    // ★ 部署設定：請將您部署 Google Apps Script 後取得的 Web App 網址貼在下方
+    // =========================================================================
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxozqpukCK0LDYN5Gfonp9JctFsDeAmiFy2Tw9l9Vhd5YkmfqHH0akwR2gB-9A-uf2H/exec";
+
+    // Google Drive 產品照片對應（已直接連結至您雲端資料夾中的實際照片）
+    function driveImgUrl(fileId) {
+      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
+    }
+
+    const PRODUCTS = [
+      {
+        id: "P1",
+        badge: "限時優惠・超值雙組",
+        name: "[限時優惠] 雅芯茶樹植萃保養組 , 保養三部曲｜加贈大純露 250ml X 1",
+        desc: "內含：(澳洲茶樹大純露250ml + 鎖水精華液50g + 茶樹精油乳液250ml) X 2 + 加贈大純露 250ml X 1",
+        originalPrice: 5000,
+        price: 4500, // 原價 9 折
+        photos: [
+          { label: "澳洲茶樹大純露 250ml", id: "19Tq0lm0Qf9fb2iV9GUcIvj7BhRjGHwpI" },
+          { label: "茶樹鎖水精華液 50g", id: "15WyUEnPvPGj2Ws9cEWr4NRgUUHbWIv8p" },
+          { label: "茶樹精油乳液 250ml", id: "1ToNapfXKF0gDuSWA8onPwRwyhNrseVvy" }
+        ]
+      },
+      {
+        id: "P2",
+        badge: "限時優惠・人氣單組",
+        name: "[限時優惠] 雅芯茶樹植萃保養組 , 保養三部曲｜加贈大純露 250ml X 1",
+        desc: "內含：澳洲茶樹大純露250ml + 鎖水精華液50g + 茶樹精油乳液250ml + 加贈大純露 250ml X 1",
+        originalPrice: 3000,
+        price: 2700, // 原價 9 折
+        photos: [
+          { label: "澳洲茶樹大純露 250ml", id: "19Tq0lm0Qf9fb2iV9GUcIvj7BhRjGHwpI" },
+          { label: "茶樹鎖水精華液 50g", id: "15WyUEnPvPGj2Ws9cEWr4NRgUUHbWIv8p" },
+          { label: "茶樹精油乳液 250ml", id: "1ToNapfXKF0gDuSWA8onPwRwyhNrseVvy" }
+        ]
+      },
+      {
+        id: "P3",
+        badge: "限時優惠・囤貨首選",
+        name: "[限時優惠] 澳洲茶樹大純露 250ml X 5｜加贈大純露 250ml X 1",
+        desc: "內含：澳洲茶樹大純露 250ml 共 6 瓶（買 5 贈 1）",
+        originalPrice: 3500,
+        price: 3150, // 原價 9 折
+        photos: [
+          { label: "澳洲茶樹大純露 250ml", id: "19Tq0lm0Qf9fb2iV9GUcIvj7BhRjGHwpI" },
+          { label: "澳洲茶樹純露（大純露+小純露）", id: "1PbC9tf9BiVPsLw52M2HHqB45MMWXDOoP" }
+        ]
+      }
+    ];
+
+    const state = {
+      qty: { P1: 0, P2: 0, P3: 0 },
+      isSubmitting: false,
+      lastSubmitTime: 0
+    };
+
+    const productListEl = document.getElementById("productList");
+    const totalAmountEl = document.getElementById("totalAmount");
+    const saveNoteEl = document.getElementById("saveNote");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function formatCurrency(num) {
+      return "$" + Number(num).toLocaleString("zh-TW");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2200);
+    }
+
+    function renderProducts() {
+      productListEl.innerHTML = PRODUCTS.map((p) => `
+        <article id="card-${p.id}" class="border-2 border-emerald-100 rounded-2xl p-4 sm:p-5 bg-white transition">
+          <div class="flex flex-col gap-1.5">
+            <span class="self-start bg-red-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-md">
+              ${p.badge}
+            </span>
+            <h3 class="text-base sm:text-lg font-black text-emerald-950 leading-snug">
+              ${p.name}
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-600">${p.desc}</p>
+          </div>
+          <div class="mt-3 flex flex-wrap items-baseline gap-2.5">
+            <span class="text-sm text-gray-400 line-through">原價 ${formatCurrency(p.originalPrice)}</span>
+            <span class="text-xl sm:text-2xl font-black text-red-600">群友價 ${formatCurrency(p.price)}</span>
+            <span class="text-xs font-black text-amber-900 bg-amber-100 border border-amber-400 px-2 py-0.5 rounded-full">
+              9折現省 ${formatCurrency(p.originalPrice - p.price)}・免運費
+            </span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-dashed border-emerald-200 flex items-center justify-between gap-3 flex-wrap">
+            <button type="button" onclick="openPhotoModal('${p.id}')"
+                    class="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-600 font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-lg transition">
+              📷 產品照片（${p.photos.length} 張）
+            </button>
+            <div class="inline-flex items-center gap-2">
+              <button type="button" onclick="changeQty('${p.id}', -1)"
+                      class="btn-qty w-9 h-9 rounded-lg border-2 border-emerald-700 text-emerald-800 font-black text-lg bg-white">−</button>
+              <input id="qty-${p.id}" type="number" value="0" min="0" max="99" onchange="setQty('${p.id}', this.value)"
+                     class="w-14 h-9 text-center border-2 border-emerald-200 rounded-lg font-black text-base">
+              <button type="button" onclick="changeQty('${p.id}', 1)"
+                      class="btn-qty w-9 h-9 rounded-lg border-2 border-emerald-700 text-emerald-800 font-black text-lg bg-white">＋</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function changeQty(id, delta) {
+      const next = Math.max(0, Math.min(99, (state.qty[id] || 0) + delta));
+      state.qty[id] = next;
+      document.getElementById(`qty-${id}`).value = next;
+      updateTotals();
+    }
+
+    function setQty(id, value) {
+      const parsed = parseInt(value, 10);
+      const next = isNaN(parsed) ? 0 : Math.max(0, Math.min(99, parsed));
+      state.qty[id] = next;
+      document.getElementById(`qty-${id}`).value = next;
+      updateTotals();
+    }
+
+    function updateTotals() {
+      let total = 0;
+      let originalTotal = 0;
+      let count = 0;
+      PRODUCTS.forEach((p) => {
+        const q = state.qty[p.id] || 0;
+        total += p.price * q;
+        originalTotal += p.originalPrice * q;
+        count += q;
+        const card = document.getElementById(`card-${p.id}`);
+        if (card) {
+          card.classList.toggle("border-emerald-600", q > 0);
+          card.classList.toggle("bg-emerald-50/40", q > 0);
+        }
+      });
+      totalAmountEl.textContent = formatCurrency(total);
+      if (count > 0) {
+        saveNoteEl.textContent = `已選 ${count} 組｜原價 ${formatCurrency(originalTotal)}，已享 9 折現省 ${formatCurrency(originalTotal - total)}`;
+      } else {
+        saveNoteEl.textContent = "尚未選購商品（群友價享原價 9 折）";
+      }
+    }
+
+    function openPhotoModal(id) {
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById("photoModalTitle").textContent = p.name;
+      const gallery = document.getElementById("photoGallery");
+      gallery.innerHTML = p.photos.map((ph) => `
+        <div class="border border-emerald-100 rounded-xl overflow-hidden bg-gray-50">
+          <div class="px-3 py-1.5 bg-emerald-50 text-emerald-900 font-bold text-xs sm:text-sm">${ph.label}</div>
+          <img src="${driveImgUrl(ph.id)}" alt="${ph.label}"
+               onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=${ph.id}';"
+               class="w-full max-h-80 object-contain bg-white p-2">
+        </div>
+      `).join("");
+      const modal = document.getElementById("photoModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
+    ["photoModal", "successModal"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    document.getElementById("copyBankBtn").addEventListener("click", async () => {
+      const text = document.getElementById("bankAccountText").textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("已複製匯款帳號！");
+      } catch {
+        showToast("請手動複製帳號：" + text);
+      }
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      const textarea = document.getElementById("orderSummaryText");
+      textarea.select();
+      try {
+        await navigator.clipboard.writeText(textarea.value);
+        showToast("訂單內容已複製！可貼上至群組");
+      } catch {
+        document.execCommand("copy");
+        showToast("訂單內容已複製！");
+      }
+    });
+
+    function generateOrderId() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return `ORD-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+    }
+
+    async function handleSubmit() {
+      // 防呆設計：防止連點或 15 秒內重複送出
+      const now = Date.now();
+      if (state.isSubmitting) return;
+      if (now - state.lastSubmitTime < 15000) {
+        showToast("訂單已送出，請勿重複下單（15秒後可再次下單）");
+        return;
+      }
+
+      const selectedItems = PRODUCTS
+        .filter((p) => (state.qty[p.id] || 0) > 0)
+        .map((p) => ({
+          id: p.id,
+          name: p.name,
+          qty: state.qty[p.id],
+          originalPrice: p.originalPrice,
+          unitPrice: p.price,
+          subtotal: p.price * state.qty[p.id]
+        }));
+
+      if (selectedItems.length === 0) {
+        alert("請至少選擇 1 項商品數量！");
+        return;
+      }
+
+      const customerName = document.getElementById("customerName").value.trim();
+      const customerPhone = document.getElementById("customerPhone").value.trim();
+      const customerAddress = document.getElementById("customerAddress").value.trim();
+      const lineName = document.getElementById("lineName").value.trim();
+      const bankLast5 = document.getElementById("bankLast5").value.trim();
+      const orderNote = document.getElementById("orderNote").value.trim();
+
+      if (!customerName || !customerPhone || !customerAddress) {
+        alert("請完整填寫「訂購人姓名」、「聯絡電話」與「收件地址」！");
+        return;
+      }
+
+      const totalOriginal = selectedItems.reduce((sum, i) => sum + i.originalPrice * i.qty, 0);
+      const totalAmount = selectedItems.reduce((sum, i) => sum + i.subtotal, 0);
+      const orderId = generateOrderId();
+
+      const itemLines = selectedItems
+        .map((i) => `・${i.name}\n  數量：${i.qty} 組｜單價：${formatCurrency(i.unitPrice)}｜小計：${formatCurrency(i.subtotal)}`)
+        .join("\n");
+
+      const summaryText = [
+        `【雅芯香草園｜群友團購訂單】`,
+        `訂單編號：${orderId}`,
+        `訂購姓名：${customerName}`,
+        `聯絡電話：${customerPhone}`,
+        lineName ? `LINE 名稱：${lineName}` : null,
+        `收件地址：${customerAddress}`,
+        `--------------------`,
+        itemLines,
+        `--------------------`,
+        `原價合計：${formatCurrency(totalOriginal)}`,
+        `群友優惠（9折免運）：${formatCurrency(totalAmount)}`,
+        `現省金額：${formatCurrency(totalOriginal - totalAmount)}`,
+        `--------------------`,
+        `匯款帳號：011-45203000223334（戶名：鄒易芯）`,
+        bankLast5 ? `帳號後五碼：${bankLast5}` : `帳號後五碼：（待補）`,
+        orderNote ? `備註：${orderNote}` : null
+      ].filter(Boolean).join("\n");
+
+      const payload = {
+        orderId,
+        createdAt: new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei" }),
+        customerName,
+        customerPhone,
+        lineName,
+        customerAddress,
+        bankLast5,
+        orderNote,
+        items: selectedItems,
+        totalOriginal,
+        totalAmount,
+        summaryText
+      };
+
+      state.isSubmitting = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "訂單傳送中...";
+
+      try {
+        if (GAS_WEB_APP_URL && GAS_WEB_APP_URL !== "YOUR_GAS_WEB_APP_URL_HERE") {
+          await fetch(GAS_WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+        state.lastSubmitTime = Date.now();
+        document.getElementById("orderSummaryText").value = summaryText;
+        const modal = document.getElementById("successModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        showToast("訂單已送出！");
+      } catch (err) {
+        alert("傳送時發生異常，請直接複製訂單內容轉貼給賣家。");
+        document.getElementById("orderSummaryText").value = summaryText;
+        const modal = document.getElementById("successModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      } finally {
+        state.isSubmitting = false;
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "確認送出訂單";
+        }, 3000);
+      }
+    }
+
+    submitBtn.addEventListener("click", handleSubmit);
+    renderProducts();
+    updateTotals();
+  </script>
+</body>
+</html>
