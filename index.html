@@ -218,17 +218,13 @@
 
   <!-- 產品照片燈箱 Modal -->
   <div id="photoModal" class="hidden fixed inset-0 bg-black/60 z-50 items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl modal-anim">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-5 shadow-2xl modal-anim">
       <div class="flex items-start justify-between gap-3 mb-3">
         <h3 id="photoModalTitle" class="text-base sm:text-lg font-black text-emerald-900">商品照片</h3>
         <button type="button" data-close="photoModal" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
       </div>
       <div id="photoGallery" class="space-y-4"></div>
       <div class="mt-4 flex justify-end gap-2 flex-wrap">
-        <a href="https://drive.google.com/drive/folders/1akN718OwcLewHfWrkqGEoevzGaOXCzEW" target="_blank" rel="noopener"
-           class="bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold px-4 py-2 rounded-xl text-sm">
-          開啟「商品照片」雲端資料夾
-        </a>
         <button type="button" data-close="photoModal"
                 class="bg-emerald-700 text-white font-bold px-5 py-2 rounded-xl text-sm">
           關閉
@@ -286,12 +282,11 @@
     // ★ 部署設定：請將您部署 Google Apps Script 後取得的 Web App 網址貼在下方
     // =========================================================================
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxozqpukCK0LDYN5Gfonp9JctFsDeAmiFy2Tw9l9Vhd5YkmfqHH0akwR2gB-9A-uf2H/exec";
-    const PHOTO_FOLDER_URL = "https://drive.google.com/drive/folders/1akN718OwcLewHfWrkqGEoevzGaOXCzEW";
     const FREE_SHIPPING_THRESHOLD = 1000;
     const SHIPPING_FEE = 100;
 
     function driveImgUrl(fileId) {
-      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
+      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w2000`;
     }
 
     const PRODUCTS = [
@@ -619,22 +614,21 @@
       if (p.photos && p.photos.length > 0) {
         gallery.innerHTML = p.photos.map((ph) => `
           <div class="border border-emerald-100 rounded-xl overflow-hidden bg-gray-50">
-            <div class="px-3 py-1.5 bg-emerald-50 text-emerald-900 font-bold text-xs sm:text-sm">${ph.label}</div>
+            <div class="px-3 py-2 bg-emerald-50 text-emerald-900 font-bold text-xs sm:text-sm">${ph.label}</div>
             <img src="${driveImgUrl(ph.id)}" alt="${ph.label}"
+                 loading="eager" decoding="async"
                  onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=${ph.id}';"
-                 class="w-full max-h-80 object-contain bg-white p-2">
+                 class="w-full max-h-[70vh] object-contain bg-white p-2 mx-auto">
           </div>
         `).join("");
       } else {
         gallery.innerHTML = `
           <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 text-sm text-amber-900 space-y-2">
             <p class="font-bold">此商品照片尚未上傳至雲端「商品照片」資料夾。</p>
-            <p>您可先點擊下方「前往商品介紹」檢視官方圖片，或開啟「商品照片」資料夾查看最新圖片。</p>
+            <p>您可先點擊下方「查看商品介紹」了解商品詳情。</p>
             <div class="pt-1 flex flex-wrap gap-2">
               <button type="button" onclick="closeModal('photoModal'); openIntroModal('${p.id}');"
                       class="inline-block bg-amber-600 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs">查看商品介紹</button>
-              <a href="${PHOTO_FOLDER_URL}" target="_blank" rel="noopener"
-                 class="inline-block bg-emerald-700 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs">開啟商品照片資料夾 ↗</a>
             </div>
           </div>
         `;
