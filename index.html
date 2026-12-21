@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>雅芯香草園｜茶樹植萃保養 群友限時團購單</title>
-  <!-- 引入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 引入 Google Fonts Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -14,9 +12,7 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['"Noto Sans TC"', 'sans-serif'],
-          },
+          fontFamily: { sans: ['"Noto Sans TC"', 'sans-serif'] },
           colors: {
             herbBg: '#F4F8F4',
             herbPrimary: '#2D6A4F',
@@ -51,7 +47,7 @@
     .modal-anim { animation: fadeIn 0.2s ease-out; }
   </style>
 </head>
-<body class="pb-32 md:pb-16 antialiased">
+<body class="pb-36 md:pb-20 antialiased">
 
   <!-- 頂部視覺橫幅 -->
   <header class="bg-gradient-to-r from-emerald-800 via-emerald-700 to-teal-700 text-white shadow-md">
@@ -68,12 +64,20 @@
         茶樹植萃保養・群友限時團購單
       </p>
       <p class="mt-2 text-emerald-100 text-xs sm:text-sm font-medium">
-        輕鬆選擇品項與數量，系統自動計算「原價 9 折」群友優惠與免運金額！
+        輕鬆選擇品項與數量，系統自動計算「原價 9 折」群友優惠與運費！
       </p>
-      <div class="mt-4">
+      <div class="mt-4 flex flex-wrap justify-center gap-2.5">
         <a href="brand-story.html" target="_blank" rel="noopener"
-           class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/60 text-white font-bold px-5 py-2 rounded-full text-sm transition shadow-sm">
+           class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/60 text-white font-bold px-4 py-2 rounded-full text-xs sm:text-sm transition shadow-sm">
           <span>📖</span> 閱讀品牌故事
+        </a>
+        <a href="tv-interview.html" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/60 text-white font-bold px-4 py-2 rounded-full text-xs sm:text-sm transition shadow-sm">
+          <span>📺</span> 電視台採訪
+        </a>
+        <a href="certificate.html" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/60 text-white font-bold px-4 py-2 rounded-full text-xs sm:text-sm transition shadow-sm">
+          <span>🛡️</span> 慈心綠保證書
         </a>
       </div>
     </div>
@@ -87,27 +91,36 @@
         🎉 群組群友專屬優惠
       </div>
       <h2 class="text-lg sm:text-2xl font-black text-amber-900">
-        所有品項「原價打九折」＋ <span class="text-red-600 underline decoration-2 underline-offset-4">全部免運費</span>！
+        全館所有商品原價打9折，<span class="text-red-600 underline decoration-2 underline-offset-4">滿千免運</span>，未滿千元酌收運費 100
       </h2>
       <p class="mt-1 text-xs sm:text-sm font-semibold text-amber-800">
-        系統已自動帶入 9 折優惠價，無需輸入折扣碼，下單立即現省 10%
+        系統已自動帶入 9 折優惠價與運費計算，無需輸入折扣碼
       </p>
     </section>
 
-    <!-- 一、選擇訂購商品 -->
+    <!-- 一、單品商品 -->
     <section class="bg-white border border-emerald-100 rounded-3xl p-5 sm:p-7 card-shadow">
       <div class="flex items-center gap-2 mb-4">
         <span class="w-1.5 h-6 bg-emerald-700 rounded-full"></span>
-        <h2 class="text-lg sm:text-xl font-black text-emerald-900">一、選擇訂購商品</h2>
+        <h2 class="text-lg sm:text-xl font-black text-emerald-900">一、單品商品</h2>
       </div>
-      <div id="productList" class="space-y-4"></div>
+      <div id="singleProductList" class="space-y-4"></div>
     </section>
 
-    <!-- 二、收件與聯絡資料 -->
+    <!-- 二、組合商品 -->
+    <section class="bg-white border border-emerald-100 rounded-3xl p-5 sm:p-7 card-shadow">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-1.5 h-6 bg-amber-600 rounded-full"></span>
+        <h2 class="text-lg sm:text-xl font-black text-emerald-900">二、組合商品</h2>
+      </div>
+      <div id="comboProductList" class="space-y-4"></div>
+    </section>
+
+    <!-- 三、收件與聯絡資料 -->
     <section class="bg-white border border-emerald-100 rounded-3xl p-5 sm:p-7 card-shadow">
       <div class="flex items-center gap-2 mb-4">
         <span class="w-1.5 h-6 bg-emerald-700 rounded-full"></span>
-        <h2 class="text-lg sm:text-xl font-black text-emerald-900">二、收件與聯絡資料</h2>
+        <h2 class="text-lg sm:text-xl font-black text-emerald-900">三、收件與聯絡資料</h2>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
@@ -128,7 +141,7 @@
       <div class="mt-4 space-y-4">
         <div>
           <label for="customerAddress" class="block text-sm font-bold text-gray-800 mb-1">
-            收件地址（免運費宅配）<span class="text-red-600">*</span>
+            收件地址（滿千免運宅配）<span class="text-red-600">*</span>
           </label>
           <input id="customerAddress" type="text" required placeholder="請輸入完整縣市、鄉鎮市區與收件地址"
                  class="w-full px-3.5 py-2.5 border border-emerald-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
@@ -143,11 +156,11 @@
       </div>
     </section>
 
-    <!-- 三、匯款資訊 -->
+    <!-- 四、匯款資訊 -->
     <section class="bg-white border border-emerald-100 rounded-3xl p-5 sm:p-7 card-shadow">
       <div class="flex items-center gap-2 mb-4">
         <span class="w-1.5 h-6 bg-emerald-700 rounded-full"></span>
-        <h2 class="text-lg sm:text-xl font-black text-emerald-900">三、匯款帳號與備註</h2>
+        <h2 class="text-lg sm:text-xl font-black text-emerald-900">四、匯款帳號與備註</h2>
       </div>
       <div class="bg-emerald-50 border-2 border-emerald-600 rounded-2xl p-4 sm:p-5">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -188,11 +201,12 @@
     <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div>
         <div class="text-xs sm:text-sm font-bold text-gray-700">
-          應付總金額（免運）：
+          應付總金額：
           <span id="totalAmount" class="text-xl sm:text-2xl font-black text-red-600">$0</span>
+          <span id="shippingBadge" class="ml-1 text-xs font-bold text-emerald-700"></span>
         </div>
         <div id="saveNote" class="text-xs font-bold text-emerald-700">
-          尚未選購商品（群友價享原價 9 折）
+          尚未選購商品（全館 9 折・滿千免運）
         </div>
       </div>
       <button type="button" id="submitBtn"
@@ -206,16 +220,33 @@
   <div id="photoModal" class="hidden fixed inset-0 bg-black/60 z-50 items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl modal-anim">
       <div class="flex items-start justify-between gap-3 mb-3">
-        <h3 id="photoModalTitle" class="text-base sm:text-lg font-black text-emerald-900">產品照片</h3>
+        <h3 id="photoModalTitle" class="text-base sm:text-lg font-black text-emerald-900">商品照片</h3>
         <button type="button" data-close="photoModal" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
       </div>
       <div id="photoGallery" class="space-y-4"></div>
-      <div class="mt-4 flex justify-end gap-2">
-        <a href="https://drive.google.com/drive/folders/1nP8KkbVjfSJKAD17MEGGGlH13EUJTMWi" target="_blank" rel="noopener"
+      <div class="mt-4 flex justify-end gap-2 flex-wrap">
+        <a href="https://drive.google.com/drive/folders/1akN718OwcLewHfWrkqGEoevzGaOXCzEW" target="_blank" rel="noopener"
            class="bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold px-4 py-2 rounded-xl text-sm">
-          開啟雲端照片資料夾
+          開啟「商品照片」雲端資料夾
         </a>
         <button type="button" data-close="photoModal"
+                class="bg-emerald-700 text-white font-bold px-5 py-2 rounded-xl text-sm">
+          關閉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 商品介紹燈箱 Modal -->
+  <div id="introModal" class="hidden fixed inset-0 bg-black/60 z-50 items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 shadow-2xl modal-anim">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <h3 id="introModalTitle" class="text-base sm:text-lg font-black text-emerald-900">商品介紹</h3>
+        <button type="button" data-close="introModal" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+      </div>
+      <div id="introModalBody" class="space-y-3 text-sm text-gray-700 leading-relaxed"></div>
+      <div class="mt-5 flex justify-end gap-2">
+        <button type="button" data-close="introModal"
                 class="bg-emerald-700 text-white font-bold px-5 py-2 rounded-xl text-sm">
           關閉
         </button>
@@ -233,7 +264,7 @@
       <p class="text-sm text-gray-600 mb-3">
         感謝您的訂購！請點選下方「複製訂單內容」，轉貼至 LINE 群組或私訊賣家以便核對出貨：
       </p>
-      <textarea id="orderSummaryText" readonly rows="12"
+      <textarea id="orderSummaryText" readonly rows="14"
                 class="w-full p-3 border border-emerald-200 rounded-xl bg-gray-50 font-mono text-xs sm:text-sm leading-relaxed"></textarea>
       <div class="mt-4 flex justify-end gap-2 flex-wrap">
         <button type="button" data-close="successModal"
@@ -248,7 +279,6 @@
     </div>
   </div>
 
-  <!-- Toast 提示 -->
   <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-lg z-[60]"></div>
 
   <script>
@@ -256,60 +286,216 @@
     // ★ 部署設定：請將您部署 Google Apps Script 後取得的 Web App 網址貼在下方
     // =========================================================================
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxozqpukCK0LDYN5Gfonp9JctFsDeAmiFy2Tw9l9Vhd5YkmfqHH0akwR2gB-9A-uf2H/exec";
+    const PHOTO_FOLDER_URL = "https://drive.google.com/drive/folders/1akN718OwcLewHfWrkqGEoevzGaOXCzEW";
+    const FREE_SHIPPING_THRESHOLD = 1000;
+    const SHIPPING_FEE = 100;
 
-    // Google Drive 產品照片對應
     function driveImgUrl(fileId) {
       return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000`;
     }
 
     const PRODUCTS = [
+      // === 單品商品（各對應單一照片） ===
       {
-        id: "P1",
-        badge: "限時優惠・超值雙組",
-        name: "[限時優惠] 雅芯茶樹植萃保養組 , 保養三部曲【超值雙組】",
-        desc: `內含：(澳洲茶樹大純露250ml + 鎖水精華液50g + 茶樹精油乳液250ml) X 2 <span class="text-blue-700 font-bold">+ 加贈大純露 250ml X 1</span>`,
-        originalPrice: 5000,
-        price: 4500, // 原價 9 折
+        id: "S1",
+        category: "single",
+        badge: "單品推薦",
+        name: "【雅芯香草園】湧泉萃取・澳洲茶樹純精油 10ml｜環境淨化",
+        desc: "純淨湧泉萃取，天然草本香氣，居家擴香與環境淨化首選",
+        originalPrice: 700,
+        price: 630,
+        intro: [
+          "嚴選宜蘭冬山梅花湖畔自家栽種之澳洲茶樹，搭配雪山脈系自然湧泉水以 6 小時低溫慢蒸萃取。",
+          "100% 自產純精油，散發沉靜木質草本香氣，適用於居家空間擴香淨化、隨身嗅吸防護與身心放鬆。",
+          "通過慈心綠色保育認證，無化學農藥與化肥殘留。"
+        ],
         photos: [
-          { label: "澳洲茶樹大純露 250ml", id: "19Tq0lm0Qf9fb2iV9GUcIvj7BhRjGHwpI" },
-          { label: "茶樹鎖水精華液 50g", id: "15WyUEnPvPGj2Ws9cEWr4NRgUUHbWIv8p" },
-          { label: "茶樹精油乳液 250ml", id: "1ToNapfXKF0gDuSWA8onPwRwyhNrseVvy" }
+          { label: "澳洲茶樹純精油 10ml", id: "19l0Ee2I1x02FCg-CP8GqBnNsC5Z90PmY" }
         ]
       },
       {
-        id: "P2",
-        badge: "限時優惠・人氣單組",
-        name: "[限時優惠] 雅芯茶樹植萃保養組 , 保養三部曲【單組體驗】",
-        desc: `內含：澳洲茶樹大純露250ml + 鎖水精華液50g + 茶樹精油乳液250ml <span class="text-blue-700 font-bold">+ 加贈大純露 250ml X 1</span>`,
-        originalPrice: 3000,
-        price: 2700, // 原價 9 折
+        id: "S2",
+        category: "single",
+        badge: "人氣單品",
+        name: "【雅芯香草園】天然泉水蒸餾・澳洲茶樹純露 250ml｜補水舒緩",
+        desc: "雪山脈系湧泉水 6 小時低溫慢蒸，溫和補水、清爽舒緩",
+        originalPrice: 700,
+        price: 630,
+        intro: [
+          "以自家蒸餾的澳洲茶樹純露為核心基底，清爽水狀質地可隨身補充肌膚所需水分。",
+          "適合作為日常保養打底第一步，讓肌膚隨時感受清新舒緩與水潤平衡。",
+          "100% 自家低溫蒸餾，絕不外購混摻。"
+        ],
         photos: [
-          { label: "澳洲茶樹大純露 250ml", id: "19Tq0lm0Qf9fb2iV9GUcIvj7BhRjGHwpI" },
-          { label: "茶樹鎖水精華液 50g", id: "15WyUEnPvPGj2Ws9cEWr4NRgUUHbWIv8p" },
-          { label: "茶樹精油乳液 250ml", id: "1ToNapfXKF0gDuSWA8onPwRwyhNrseVvy" }
+          { label: "澳洲茶樹大純露 250ml", id: "1zbBDl2udvRk7B_cFlXve3Twzdboyhan2" }
         ]
       },
       {
-        id: "P3",
-        badge: "限時優惠・囤貨首選",
-        name: "[限時優惠] 澳洲茶樹大純露 250ml 買5贈1",
-        desc: `內含：澳洲茶樹大純露 250ml 5 瓶 <span class="text-blue-700 font-bold">+ 加贈 1 瓶（共6瓶）</span>`,
+        id: "S3",
+        category: "single",
+        badge: "頭皮護理",
+        name: "【雅芯香草園】雪山湧泉蒸餾・澳洲茶樹精油洗髮露 (450ml)｜頭皮深呼吸・純淨洗禮",
+        desc: "深層清潔頭皮油脂，洗後清爽蓬鬆、散發自然植萃清香",
+        originalPrice: 700,
+        price: 630,
+        intro: [
+          "結合雪山湧泉蒸餾茶樹純露與精油配方，溫和洗淨頭皮多餘油脂與油耗味。",
+          "強健髮根、維持頭皮清爽環境，洗後秀髮恢復自然蓬鬆與光澤。",
+          "全系列由合法化粧品工廠充填生產並完成法規登錄。"
+        ],
+        photos: [
+          { label: "澳洲茶樹精油洗髮露 450ml", id: "1_nIoVu6SOT1Vd2PgeR1xWIzwQ0Bqx5V1" }
+        ]
+      },
+      {
+        id: "S4",
+        category: "single",
+        badge: "平衡修護",
+        name: "【雅芯香草園】高效補水配方・澳洲茶樹修護乳液 (250ml)｜清爽鎖水・平衡修護",
+        desc: "質地輕盈好吸收，形成水潤保護膜、牢牢封存水分",
+        originalPrice: 800,
+        price: 720,
+        intro: [
+          "以澳洲茶樹純露為核心基底，搭配植萃修護與保濕成分，質地輕盈不黏膩。",
+          "於肌膚表層形成保護性水潤膜，協助平衡修護、牢牢封存水分，適合作為保養最後一步。",
+          "適合換季敏銳肌與日常全家保養。"
+        ],
+        photos: [
+          { label: "澳洲茶樹修護乳液 250ml", id: "1G-fuS8FyKclVLEqp6dTCQTj2QVealxxj" }
+        ]
+      },
+      {
+        id: "S5",
+        category: "single",
+        badge: "淨化毛孔",
+        name: "【雅芯香草園】雪山湧泉蒸餾・澳洲茶樹潔顏凝露 (150g)｜淨化毛孔・✨ 水潤平衡",
+        desc: "溫和洗淨全臉髒污與多餘油脂，洗後清爽水潤不緊繃",
+        originalPrice: 1000,
+        price: 900,
+        intro: [
+          "添加雪山湧泉蒸餾茶樹純露配方，溫和帶走全臉髒污與毛孔多餘油脂。",
+          "洗後維持水潤平衡、不緊繃乾澀，為後續補水與鎖水打下良好基礎。"
+        ],
+        photos: [
+          { label: "澳洲茶樹潔顏凝露 150g", id: "1cxhgYI9ZYLRIlQV2Fw8jfyGhTutp5dxC" }
+        ]
+      },
+      {
+        id: "S6",
+        category: "single",
+        badge: "深度鎖水",
+        name: "【雅芯香草園】高效補水配方・澳洲茶樹鎖水精華液 (50g)｜深度鎖水・緊緻透亮",
+        desc: "高濃度保濕因子深入肌底長效鎖水，煥發自然透亮光采",
+        originalPrice: 1200,
+        price: 1080,
+        intro: [
+          "結合自家茶樹純露與高濃度保濕因子，深入肌底補充並鎖住水分。",
+          "協助撫平乾紋與乾燥不適，使肌膚呈現緊緻、平滑與自然透亮光采。"
+        ],
+        photos: [
+          { label: "澳洲茶樹鎖水精華液 50g", id: "1b38qnUsw_VW-aEi5DtyKt-CVxbauTyJp" }
+        ]
+      },
+
+      // === 組合商品 ===
+      {
+        id: "C1",
+        category: "combo",
+        badge: "優惠組・分享必備",
+        name: "【優惠組】湧泉茶樹純露分享組｜居家補水、外出必備",
+        desc: "內含：澳洲茶樹大純露250ml x 2 + 澳洲茶樹純露100ml x 1",
+        originalPrice: 1700,
+        price: 1530,
+        intro: [
+          "組合內容：澳洲茶樹大純露 250ml × 2 ＋ 澳洲茶樹純露 100ml × 1。",
+          "大瓶居家濕敷、補水打底，小瓶隨身攜帶外出舒緩，兼顧日常與旅途需求。"
+        ],
+        photos: [
+          { label: "【優惠組】湧泉茶樹純露分享組｜居家補水、外出必備", id: "1hlHxrvHusNVrSGEd-iGQOzekCCgXY4ZG" },
+          { label: "澳洲茶樹大純露 250ml", id: "1zbBDl2udvRk7B_cFlXve3Twzdboyhan2" }
+        ]
+      },
+      {
+        id: "C2",
+        category: "combo",
+        badge: "優惠組・買大送小",
+        name: "【優惠組】湧泉茶樹純露家庭分享組｜買大送小、限時回饋",
+        desc: `內含：澳洲茶樹大純露250ml x 4 <span class="text-blue-700 font-bold">+ 加贈澳洲茶樹純露100ml X 1</span>`,
+        originalPrice: 2750,
+        price: 2475,
+        intro: [
+          "組合內容：澳洲茶樹大純露 250ml × 4，另加贈澳洲茶樹純露 100ml × 1。",
+          "適合家庭長期囤貨使用，全家人皆可安心日常補水與舒緩調理。"
+        ],
+        photos: [
+          { label: "【優惠組】湧泉茶樹純露家庭分享組｜買大送小、限時回饋", id: "10dQ5ZuboofXMUgAcvHVP7MP8YRpbGDCV" },
+          { label: "澳洲茶樹大純露 250ml", id: "1zbBDl2udvRk7B_cFlXve3Twzdboyhan2" }
+        ]
+      },
+      {
+        id: "C3",
+        category: "combo",
+        badge: "限時優惠・量販首選",
+        name: "【限時優惠】雅芯澳洲茶樹純露量販組 (250ml x 5入) 送：澳洲茶樹純露 250ml x 1 (價值 $700)",
+        desc: `內含：澳洲茶樹大純露250ml x 5 <span class="text-blue-700 font-bold">+ 加贈澳洲茶樹大純露250ml X 1 (共6瓶)</span>`,
         originalPrice: 3500,
-        price: 3150, // 原價 9 折
+        price: 3150,
+        intro: [
+          "組合內容：澳洲茶樹大純露 250ml × 5，再加贈澳洲茶樹大純露 250ml × 1（共 6 瓶，贈品價值 $700）。",
+          "高用量純露愛好者與團購分裝首選，群友再享 9 折優惠與免運。"
+        ],
         photos: [
-          { label: "澳洲茶樹大純露 250ml", id: "19Tq0lm0Qf9fb2iV9GUcIvj7BhRjGHwpI" }
+          { label: "澳洲茶樹大純露 250ml", id: "1zbBDl2udvRk7B_cFlXve3Twzdboyhan2" }
+        ]
+      },
+      {
+        id: "C4",
+        category: "combo",
+        badge: "限時優惠・單組體驗",
+        name: "【限時優惠】雅芯茶樹植萃保養組 , 保養三部曲 (單組體驗)｜贈送茶樹大純露250ml X 1",
+        desc: `內含：(澳洲茶樹大純露250ml + 澳洲茶樹鎖水精華液50g + 澳洲茶樹修護乳液250ml) X 1組 <span class="text-blue-700 font-bold">+ 加贈澳洲茶樹大純露250ml X 1</span>`,
+        originalPrice: 3000,
+        price: 2700,
+        intro: [
+          "組合內容：澳洲茶樹大純露 250ml ＋ 鎖水精華液 50g ＋ 修護乳液 250ml 各 1 組，另加贈澳洲茶樹大純露 250ml × 1。",
+          "完整涵蓋補水打底、深層鎖水與修護封存三步驟，一次體驗雅芯植萃保養。"
+        ],
+        photos: [
+          { label: "澳洲茶樹大純露 250ml", id: "1zbBDl2udvRk7B_cFlXve3Twzdboyhan2" },
+          { label: "澳洲茶樹鎖水精華液 50g", id: "1b38qnUsw_VW-aEi5DtyKt-CVxbauTyJp" },
+          { label: "澳洲茶樹修護乳液 250ml", id: "1G-fuS8FyKclVLEqp6dTCQTj2QVealxxj" }
+        ]
+      },
+      {
+        id: "C5",
+        category: "combo",
+        badge: "限時優惠・超值雙組",
+        name: "【限時優惠】雅芯茶樹植萃保養組 , 保養三部曲 (超值雙組)｜贈送茶樹大純露250ml X 1",
+        desc: `內含：(澳洲茶樹大純露250ml + 澳洲茶樹鎖水精華液50g + 澳洲茶樹修護乳液250ml) X 2組 <span class="text-blue-700 font-bold">+ 加贈澳洲茶樹大純露250ml X 1</span>`,
+        originalPrice: 5000,
+        price: 4500,
+        intro: [
+          "組合內容：(澳洲茶樹大純露 250ml ＋ 鎖水精華液 50g ＋ 修護乳液 250ml) × 2 組，另加贈澳洲茶樹大純露 250ml × 1。",
+          "雙組配置更超值，適合自用囤貨或與親友分享完整植萃保養。"
+        ],
+        photos: [
+          { label: "澳洲茶樹大純露 250ml", id: "1zbBDl2udvRk7B_cFlXve3Twzdboyhan2" },
+          { label: "澳洲茶樹鎖水精華液 50g", id: "1b38qnUsw_VW-aEi5DtyKt-CVxbauTyJp" },
+          { label: "澳洲茶樹修護乳液 250ml", id: "1G-fuS8FyKclVLEqp6dTCQTj2QVealxxj" }
         ]
       }
     ];
 
     const state = {
-      qty: { P1: 0, P2: 0, P3: 0 },
+      qty: Object.fromEntries(PRODUCTS.map((p) => [p.id, 0])),
       isSubmitting: false,
       lastSubmitTime: 0
     };
 
-    const productListEl = document.getElementById("productList");
+    const singleListEl = document.getElementById("singleProductList");
+    const comboListEl = document.getElementById("comboProductList");
     const totalAmountEl = document.getElementById("totalAmount");
+    const shippingBadgeEl = document.getElementById("shippingBadge");
     const saveNoteEl = document.getElementById("saveNote");
     const submitBtn = document.getElementById("submitBtn");
 
@@ -324,11 +510,12 @@
       setTimeout(() => toast.classList.add("hidden"), 2200);
     }
 
-    function renderProducts() {
-      productListEl.innerHTML = PRODUCTS.map((p) => `
+    function productCardHtml(p) {
+      const badgeColor = p.category === "combo" ? "bg-red-600" : "bg-emerald-700";
+      return `
         <article id="card-${p.id}" class="border-2 border-emerald-100 rounded-2xl p-4 sm:p-5 bg-white transition">
           <div class="flex flex-col gap-1.5">
-            <span class="self-start bg-red-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-md">
+            <span class="self-start ${badgeColor} text-white text-xs font-bold px-2.5 py-0.5 rounded-md">
               ${p.badge}
             </span>
             <h3 class="text-base sm:text-lg font-black text-emerald-950 leading-snug">
@@ -340,14 +527,20 @@
             <span class="text-sm text-gray-400 line-through">原價 ${formatCurrency(p.originalPrice)}</span>
             <span class="text-xl sm:text-2xl font-black text-red-600">群友價 ${formatCurrency(p.price)}</span>
             <span class="text-xs font-black text-amber-900 bg-amber-100 border border-amber-400 px-2 py-0.5 rounded-full">
-              9折現省 ${formatCurrency(p.originalPrice - p.price)}・免運費
+              9折現省 ${formatCurrency(p.originalPrice - p.price)}
             </span>
           </div>
-          <div class="mt-3 pt-3 border-t border-dashed border-emerald-200 flex items-center justify-between gap-3 flex-wrap">
-            <button type="button" onclick="openPhotoModal('${p.id}')"
-                    class="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-600 font-bold text-xs sm:text-sm px-3.5 py-1.5 rounded-lg transition">
-              📷 產品照片（${p.photos.length} 張）
-            </button>
+          <div class="mt-3 pt-3 border-t border-dashed border-emerald-200 flex items-center justify-between gap-2.5 flex-wrap">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="openPhotoModal('${p.id}')"
+                      class="inline-flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-600 font-bold text-xs sm:text-sm px-3 py-1.5 rounded-lg transition">
+                📷 商品照片${p.photos.length > 1 ? `（${p.photos.length} 張）` : ""}
+              </button>
+              <button type="button" onclick="openIntroModal('${p.id}')"
+                      class="inline-flex items-center gap-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-500 font-bold text-xs sm:text-sm px-3 py-1.5 rounded-lg transition">
+                📄 商品介紹
+              </button>
+            </div>
             <div class="inline-flex items-center gap-2">
               <button type="button" onclick="changeQty('${p.id}', -1)"
                       class="btn-qty w-9 h-9 rounded-lg border-2 border-emerald-700 text-emerald-800 font-black text-lg bg-white">−</button>
@@ -358,7 +551,12 @@
             </div>
           </div>
         </article>
-      `).join("");
+      `;
+    }
+
+    function renderProducts() {
+      singleListEl.innerHTML = PRODUCTS.filter((p) => p.category === "single").map(productCardHtml).join("");
+      comboListEl.innerHTML = PRODUCTS.filter((p) => p.category === "combo").map(productCardHtml).join("");
     }
 
     function changeQty(id, delta) {
@@ -377,12 +575,13 @@
     }
 
     function updateTotals() {
-      let total = 0;
+      let subtotal = 0;
       let originalTotal = 0;
       let count = 0;
+
       PRODUCTS.forEach((p) => {
         const q = state.qty[p.id] || 0;
-        total += p.price * q;
+        subtotal += p.price * q;
         originalTotal += p.originalPrice * q;
         count += q;
         const card = document.getElementById(`card-${p.id}`);
@@ -391,11 +590,24 @@
           card.classList.toggle("bg-emerald-50/40", q > 0);
         }
       });
-      totalAmountEl.textContent = formatCurrency(total);
-      if (count > 0) {
-        saveNoteEl.textContent = `已選 ${count} 組｜原價 ${formatCurrency(originalTotal)}，已享 9 折現省 ${formatCurrency(originalTotal - total)}`;
+
+      const shipping = subtotal === 0 ? 0 : (subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE);
+      const grandTotal = subtotal + shipping;
+      const saved = originalTotal - subtotal;
+
+      totalAmountEl.textContent = formatCurrency(grandTotal);
+      if (count === 0) {
+        shippingBadgeEl.textContent = "";
+        saveNoteEl.textContent = "尚未選購商品（全館 9 折・滿千免運）";
+      } else if (shipping === 0) {
+        shippingBadgeEl.textContent = "（已免運）";
+        shippingBadgeEl.className = "ml-1 text-xs font-bold text-emerald-700";
+        saveNoteEl.textContent = `已選 ${count} 件｜商品 ${formatCurrency(subtotal)}，9折現省 ${formatCurrency(saved)}`;
       } else {
-        saveNoteEl.textContent = "尚未選購商品（群友價享原價 9 折）";
+        const diff = FREE_SHIPPING_THRESHOLD - subtotal;
+        shippingBadgeEl.textContent = `（含運費 $${SHIPPING_FEE}）`;
+        shippingBadgeEl.className = "ml-1 text-xs font-bold text-amber-700";
+        saveNoteEl.textContent = `已選 ${count} 件｜商品 ${formatCurrency(subtotal)}，再湊 ${formatCurrency(diff)} 免運！`;
       }
     }
 
@@ -404,15 +616,41 @@
       if (!p) return;
       document.getElementById("photoModalTitle").textContent = p.name;
       const gallery = document.getElementById("photoGallery");
-      gallery.innerHTML = p.photos.map((ph) => `
-        <div class="border border-emerald-100 rounded-xl overflow-hidden bg-gray-50">
-          <div class="px-3 py-1.5 bg-emerald-50 text-emerald-900 font-bold text-xs sm:text-sm">${ph.label}</div>
-          <img src="${driveImgUrl(ph.id)}" alt="${ph.label}"
-               onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=${ph.id}';"
-               class="w-full max-h-80 object-contain bg-white p-2">
-        </div>
-      `).join("");
+      if (p.photos && p.photos.length > 0) {
+        gallery.innerHTML = p.photos.map((ph) => `
+          <div class="border border-emerald-100 rounded-xl overflow-hidden bg-gray-50">
+            <div class="px-3 py-1.5 bg-emerald-50 text-emerald-900 font-bold text-xs sm:text-sm">${ph.label}</div>
+            <img src="${driveImgUrl(ph.id)}" alt="${ph.label}"
+                 onerror="this.onerror=null; this.src='https://drive.google.com/uc?export=view&id=${ph.id}';"
+                 class="w-full max-h-80 object-contain bg-white p-2">
+          </div>
+        `).join("");
+      } else {
+        gallery.innerHTML = `
+          <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 text-sm text-amber-900 space-y-2">
+            <p class="font-bold">此商品照片尚未上傳至雲端「商品照片」資料夾。</p>
+            <p>您可先點擊下方「前往商品介紹」檢視官方圖片，或開啟「商品照片」資料夾查看最新圖片。</p>
+            <div class="pt-1 flex flex-wrap gap-2">
+              <button type="button" onclick="closeModal('photoModal'); openIntroModal('${p.id}');"
+                      class="inline-block bg-amber-600 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs">查看商品介紹</button>
+              <a href="${PHOTO_FOLDER_URL}" target="_blank" rel="noopener"
+                 class="inline-block bg-emerald-700 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs">開啟商品照片資料夾 ↗</a>
+            </div>
+          </div>
+        `;
+      }
       const modal = document.getElementById("photoModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function openIntroModal(id) {
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById("introModalTitle").textContent = p.name;
+      const lines = (p.intro || []).map((t) => `<p class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3">${t}</p>`).join("");
+      document.getElementById("introModalBody").innerHTML = lines;
+      const modal = document.getElementById("introModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     }
@@ -427,7 +665,7 @@
       btn.addEventListener("click", () => closeModal(btn.dataset.close));
     });
 
-    ["photoModal", "successModal"].forEach((id) => {
+    ["photoModal", "introModal", "successModal"].forEach((id) => {
       document.getElementById(id).addEventListener("click", (e) => {
         if (e.target.id === id) closeModal(id);
       });
@@ -462,7 +700,6 @@
     }
 
     async function handleSubmit() {
-      // 防呆設計：防止連點或 15 秒內重複送出
       const now = Date.now();
       if (state.isSubmitting) return;
       if (now - state.lastSubmitTime < 15000) {
@@ -499,11 +736,13 @@
       }
 
       const totalOriginal = selectedItems.reduce((sum, i) => sum + i.originalPrice * i.qty, 0);
-      const totalAmount = selectedItems.reduce((sum, i) => sum + i.subtotal, 0);
+      const subtotal = selectedItems.reduce((sum, i) => sum + i.subtotal, 0);
+      const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+      const grandTotal = subtotal + shipping;
       const orderId = generateOrderId();
 
       const itemLines = selectedItems
-        .map((i) => `・${i.name}\n  數量：${i.qty} 組｜單價：${formatCurrency(i.unitPrice)}｜小計：${formatCurrency(i.subtotal)}`)
+        .map((i) => `・${i.name}\n  數量：${i.qty}｜單價：${formatCurrency(i.unitPrice)}｜小計：${formatCurrency(i.subtotal)}`)
         .join("\n");
 
       const summaryText = [
@@ -517,8 +756,9 @@
         itemLines,
         `--------------------`,
         `原價合計：${formatCurrency(totalOriginal)}`,
-        `群友優惠（9折免運）：${formatCurrency(totalAmount)}`,
-        `現省金額：${formatCurrency(totalOriginal - totalAmount)}`,
+        `9折商品小計：${formatCurrency(subtotal)}（現省 ${formatCurrency(totalOriginal - subtotal)}）`,
+        `運費：${shipping === 0 ? "免運費" : formatCurrency(shipping)}`,
+        `應付總金額：${formatCurrency(grandTotal)}`,
         `--------------------`,
         `匯款帳號：011-45203000223334（戶名：鄒易芯）`,
         bankLast5 ? `帳號後五碼：${bankLast5}` : `帳號後五碼：（待補）`,
@@ -536,7 +776,9 @@
         orderNote,
         items: selectedItems,
         totalOriginal,
-        totalAmount,
+        subtotal,
+        shipping,
+        totalAmount: grandTotal,
         summaryText
       };
 
